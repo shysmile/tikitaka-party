@@ -83,6 +83,9 @@ button, input, textarea { font: inherit; color: inherit; }
 .tp-field { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; font-size: 13px; color: var(--tp-muted); }
 .tp-field input { height: 52px; padding: 0 14px; border: 1px solid var(--tp-line); border-radius: 12px; background: rgba(0, 0, 0, 0.25); color: #fff; font-size: 24px; font-weight: 800; letter-spacing: 6px; text-transform: uppercase; }
 .tp-field input#tpMobileUrl { font-size: 14px; letter-spacing: 0; text-transform: none; font-weight: 400; height: 42px; }
+.tp-rnd { display: inline-flex; align-items: center; gap: 6px; }
+.tp-rnd #tpPrevRound { min-width: 44px; justify-content: center; font-size: 20px; font-weight: 700; }
+.tp-rnd #tpPrevRound:disabled { opacity: .35; cursor: default; }
 .tp-stepper { display: inline-flex; align-items: center; gap: 14px; }
 .tp-stepper b { min-width: 40px; text-align: center; font-size: 28px; color: #fff; }
 .tp-mobile { margin-top: 18px; padding: 16px; border-radius: 14px; background: rgba(0, 0, 0, 0.2); }
@@ -2122,12 +2125,15 @@ html:has(body.tp-shake) { overflow: hidden; }
     var g = GAMES.filter(function (x) { return x.k === S.game; })[0];
     var main = Q('#tpMain');
     main.innerHTML = '<section class="tp-game g-' + g.k + '"><div class="tp-ghead"><h2>' + ic(g.icon) + g.name + '</h2><span class="tp-gtag">' + g.tag + '</span><span class="tp-grow"></span>' +
-      (S.mode === 'host' ? '<button class="tp-btn ghost" id="tpNextRound">라운드 ' + (S.round + 1) + ' ' + ic('next') + '</button>' : '') +
+      // 12-01 사용자 '모바일에서 라운드 누르면 늘어나기만 하고 줄이는 버튼이 없어' — 앞에 [−](라운드 1 이면 못 누름)
+      (S.mode === 'host' ? '<span class="tp-rnd"><button class="tp-btn ghost" id="tpPrevRound" aria-label="라운드 ' + (S.round - 1) + ' 로 내리기" title="라운드 ' + (S.round - 1) + ' 로 내리기"' + (S.round <= 1 ? ' disabled' : '') + '>−</button>' +
+        '<button class="tp-btn ghost" id="tpNextRound">라운드 ' + (S.round + 1) + ' ' + ic('next') + '</button></span>' : '') +
       '<button class="tp-btn ghost sm" id="tpHow">' + ic('help') + '어떻게 해요?</button></div>' +
       '<div class="tp-how" id="tpHowBox" hidden>' + HOW[g.k].map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div>' +
       '<div class="tp-gbody" id="tpBody"></div></section>';
     Q('#tpHow').onclick = function () { var h = Q('#tpHowBox'); h.hidden = !h.hidden; };
     var nr = Q('#tpNextRound'); if (nr) nr.onclick = function () { S.round = Math.min(99, S.round + 1); save(); roomChip(); SFX.go(); toast('라운드 ' + S.round + ' — 팀원도 라운드를 ' + S.round + ' 로 바꿔 주세요'); openGame(S.game); };
+    var pr = Q('#tpPrevRound'); if (pr) pr.onclick = function () { if (S.round <= 1) return; S.round = Math.max(1, S.round - 1); save(); roomChip(); SFX.tap(); toast('라운드 ' + S.round + ' 로 내렸어요 — 팀원도 라운드를 ' + S.round + ' 로 바꿔 주세요'); openGame(S.game); };
     cur = (S.mode === 'host' ? HOST : PLAYER)[g.k](Q('#tpBody')) || null;
     main.scrollTop = 0;
   }
