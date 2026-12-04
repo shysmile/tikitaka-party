@@ -425,6 +425,9 @@ html:has(body.tp-shake) { overflow: hidden; }
 .tp-lu-cands { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 14px; }
 .tp-lu-cands span { display: inline-flex; flex-direction: column; align-items: center; padding: 5px 12px; border-radius: 16px; border: 2px solid var(--c); font-size: 16px; font-weight: 700; line-height: 1.2; transition: transform 0.3s, box-shadow 0.3s; }
 .tp-lu-cands span small { font-size: 11px; font-weight: 500; color: var(--tp-muted); }
+.tp-lu-cands span .tp-lu-near, .tp-lu-final.one .tp-lu-near { font-style: normal; font-size: 11px; font-weight: 500; color: var(--tp-muted); }
+.tp-lu-final.one .tp-lu-near { display: block; margin-top: 8px; font-size: 15px; }
+.tp-lu-cands span.win .tp-lu-near { color: rgba(26, 31, 61, 0.75); }
 .tp-lu-cands span.win { background: var(--c); color: #1a1f3d; transform: scale(1.12); box-shadow: 0 0 0 3px #fde68a, 0 6px 20px rgba(250, 204, 21, 0.45); }
 .tp-lu-cands span.win small { color: rgba(26, 31, 61, 0.75); }
 .tp-lu-wtitle { margin-bottom: 10px; color: var(--tp-muted); font-size: 15px; text-align: center; line-height: 1.5; word-break: keep-all; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -660,9 +663,9 @@ html:has(body.tp-shake) { overflow: hidden; }
       ["컵밥","tight","light","warm spicy","snack"],
       ["잔치국수","tight","light","warm","snack"],
     ],
-    // 사옥별 점심 메뉴 (11-26 — 주변 800m, 플러그인 room.js LUNCH_SITES 와 같은 목록)
+    // 사옥별 점심 메뉴 (11-26 — 주변 800m, 플러그인 room.js LUNCH_SITES 와 같은 목록) · near 는 메뉴마다 가까운 식당 2곳 [이름, 직선 m] (12-04, room.js LUNCH_NEAR 와 같음)
     lunchSites: {
-      bangbae: { label: "방배 사옥", where: "서초구 효령로 176 (KT서초지사 · 방배역 쪽)", menus: [
+      bangbae: { near: { "짜장면": [["정통중국요리취빈", 383], ["차이싱", 396]], "짬뽕": [["정통중국요리취빈", 383], ["차이싱", 396]], "탕수육 세트": [["정통중국요리취빈", 383], ["차이싱", 396]], "백반 정식": [["외갓집", 78], ["이조왕족발", 224]], "떡볶이": [["김오띠", 471], ["마리짱", 525]], "파스타": [["Da Pitta", 265], ["디토", 419]], "피자": [["Da Pitta", 265], ["잭슨피자", 485]], "김밥": [["김밥잔치", 475], ["마리짱", 525]], "돈가스": [["화화돈", 407], ["댓짱돈까스", 450]], "칼국수": [["펍앤쿡", 469], ["오월당", 596]], "햄버거": [["프랭크버거", 101], ["맥도날드", 566]], "보쌈 정식": [["이조왕족발", 224], ["방배마늘보쌈", 589]], "순대국밥": [["오복순대국감자탕", 330], ["서울순대국", 426]], "제육볶음 정식": [["외갓집", 78], ["왕창덮밥&왕창국밥", 634]], "아구찜": [["인생아구찜", 330], ["방배골복아구찜", 444]], "초밥": [["대판수사", 455], ["김태완스시", 656]], "물냉면": [["방배본가면옥", 547], ["펭귄냉면", 675]], "연어덮밥": [["훈우영", 560], ["연어로만", 715]], "샐러드": [["샐러디", 585], ["Poke all day 포케&샐러드", 592]], "만두": [["오월당", 596], ["아담만두", 648]], "라멘": [["멘노아지", 602], ["라멘토카이", 623]], "샌드위치": [["포카치아쿠치나", 622], ["서브웨이", 657]], "닭갈비": [["일도씨 닭갈비", 475], ["열혈닭갈비", 674]], "한식뷔페": [["집밥같은한식뷔페", 499], ["지리산청정흑돼지", 737]], "삼계탕": [["일수토 삼계탕", 525], ["영양센타", 772]], "쭈꾸미볶음": [["5구역", 549], ["원조쭈꾸미왕국", 630]], "쌀국수": [["티티하노이", 191], ["화화돈", 407]], "김치찌개": [["서초김치찌개", 397], ["백채김치찌개", 606]], "순두부찌개": [["순두부와청국장", 400], ["북촌순두부&쭈꾸미", 800]], "청국장": [["순두부와청국장", 400], ["진주청국장", 709]], "갈비탕": [["서경한우프라자", 454], ["방배본가면옥", 547]], "비빔냉면": [["방배본가면옥", 547], ["펭귄냉면", 675]], "카이센동": [["훈우영", 560], ["코메노우에", 715]], "포케": [["Poke all day 포케&샐러드", 592], ["그린닷컴", 733]], "마라탕": [["마라장룡", 618], ["마유유 마라탕", 720]], "찜닭": [["김특허의 두가지 찜닭 & 직화닭발", 634], ["두찜", 793]], "육개장": [["삼미분식", 636], ["고기반장", 733]], "추어탕": [["남원추어탕", 644], ["정담남원추어탕", 799]], "샤브샤브": [["아구랜드", 658], ["지현", 659]], "설렁탕": [["한양설렁탕", 678], ["한설원", 758]], "비빔밥": [["진천해장", 727], ["본죽&비빔밥", 732]], "복지리": [["미락복아구찜", 732], ["복어칼국수", 774]], "브런치": [["카페노을", 745], ["비비스", 759]], "쌈밥 정식": [["담채", 764], ["시골집 웰빙쌈밥전문점", 789]], "생대구탕": [["완도횟집", 60]], "감자탕": [["오복순대국감자탕", 330]], "한정식": [["낙천정", 428]], "타코": [["갓잇", 456]], "부대찌개": [["삼익식당", 457]], "코다리조림": [["오코다리", 470]], "마제소바": [["백소정", 589]], "우동": [["그우동집", 609]], "잔치국수": [["그우동집", 609]], "카레라이스": [["살리고", 633]], "규동": [["살리고", 633]], "인도 커리": [["디얄로", 633]], "된장찌개": [["논골촌", 649]], "한우국밥": [["함평한우고깃집", 652]], "올갱이해장국": [["충청도올갱이", 652]], "짜글이": [["집밥e선생", 675]] }, label: "방배 사옥", where: "서초구 효령로 176 (KT서초지사 · 방배역 쪽)", menus: [
         ["짜장면","relax tight deliv","full","warm","cn"],
         ["짬뽕","relax tight deliv","full","warm spicy","cn"],
         ["탕수육 세트","relax deliv","full","warm","cn"],
@@ -724,7 +727,7 @@ html:has(body.tp-shake) { overflow: hidden; }
         ["올갱이해장국","relax","full","warm","kr"],
         ["짜글이","relax","full","warm spicy","kr"],
       ] },
-      bundang: { label: "분당 사옥", where: "분당구 불정로 90 (KT 분당 본사)", menus: [
+      bundang: { near: { "짜장면": [["뿅의전설", 277], ["라이라이", 466]], "짬뽕": [["뿅의전설", 277], ["라이라이", 466]], "탕수육 세트": [["뿅의전설", 277], ["라이라이", 466]], "칼국수": [["하성손칼국수", 200], ["백청우칼국수", 212]], "파스타": [["닐리", 263], ["모던파", 305]], "백반 정식": [["곤밥상", 246], ["맛있는밥상", 289]], "김밥": [["김밥나라", 475], ["맛나분식", 604]], "돈가스": [["예돈", 263], ["카산도", 273]], "쌀국수": [["란반", 285], ["홍대쌀국수", 425]], "떡볶이": [["신전떡볶이", 459], ["김밥나라", 475]], "우동": [["스시생선가게", 197], ["서초우동", 346]], "초밥": [["스시생선가게", 197], ["이레스시", 341]], "순대국밥": [["토종병천순대국", 231], ["평안도왕순대", 267]], "팟타이": [["란반", 285], ["오리엔탈게이트", 502]], "부대찌개": [["명품 의정부 부대찌개", 287], ["신가네부대찌개", 291]], "물냉면": [["우돈칡", 322], ["함흥미식관", 342]], "비빔냉면": [["우돈칡", 322], ["함흥미식관", 342]], "감자탕": [["매취랑", 221], ["서울감자탕", 395]], "갈비탕": [["분당맛소", 227], ["고향삼계탕갈비탕전문점", 305]], "추어탕": [["춘향골남원추어탕", 233], ["구름산추어탕", 425]], "만두": [["본만두", 246], ["보영만두", 474]], "피자": [["피제리아다리오", 254], ["피자알레", 318]], "평양냉면": [["남경막국수 가족6", 288], ["우수옥", 797]], "막국수": [["남경막국수 가족6", 288], ["주문진막국수", 400]], "삼계탕": [["고향삼계탕갈비탕전문점", 305], ["백세장수촌", 332]], "햄버거": [["노브랜드버거", 425], ["훌리스", 734]], "브런치": [["땡큐한", 517], ["엘틈코너마켓", 720]], "육개장": [["맛나식당", 608], ["이화수 전통육개장", 694]], "낙지볶음": [["김명자낙지마당", 218]], "생선구이 정식": [["곤밥상", 246]], "중식 국밥": [["중국식골라먹는국밥탕판킴", 247]], "오징어볶음": [["군산오징어리틀", 264]], "카레라이스": [["카산도", 273]], "함박스테이크": [["유이타바", 277]], "일본 가정식": [["유이타바", 277]], "황태 정식": [["맛있는밥상", 289]], "돌솥밥 정식": [["밥상머리", 306]], "즉석떡볶이": [["대세신당동즉석쌀떡볶이", 318]], "쭈꾸미볶음": [["용두동신쭈꾸미", 320]], "아구찜": [["푸른바다 볼테기", 322]], "콩나물국밥": [["콩뿌리콩나물국밥", 322]], "닭백숙": [["백세장수촌", 332]], "쫄면": [["서초우동", 346]], "멸치국수": [["공릉동 원조멸치국수", 356]], "샤브샤브": [["등촌샤브칼국수", 413]], "오므라이스": [["써든스테이크", 425]], "연어덮밥": [["하루 생연어", 438]], "소바": [["하나후쿠", 475]], "수제비": [["뜨락에", 475]], "콩국수": [["맛나분식", 604]], "비빔국수": [["맛나식당", 608]], "잔치국수": [["만복국수집", 683]], "냉모밀": [["미소야", 716]], "죽": [["본죽&비빔밥cafe", 746]], "비빔밥": [["본죽&비빔밥cafe", 746]], "딤섬": [["호접몽", 781]], "마제소바": [["멘야카오리", 793]], "라멘": [["멘야카오리", 793]], "스테이크": [["그래니살룬", 799]] }, label: "분당 사옥", where: "분당구 불정로 90 (KT 분당 본사)", menus: [
         ["짜장면","relax tight deliv","full","warm","cn"],
         ["짬뽕","relax tight deliv","full","warm spicy","cn"],
         ["탕수육 세트","relax deliv","full","warm","cn"],
@@ -2801,6 +2804,8 @@ html:has(body.tp-shake) { overflow: hidden; }
     if (luSite() !== 'etc') return conv(C.lunchSites[luSite()].menus);
     return Array.isArray(S.lunch) && S.lunch.length >= 2 ? S.lunch : conv(C.lunch);
   }
+  // 12-04 메뉴 옆 ( ) 가까운 식당 2곳 — 방배 · 분당만(content.js lunchSites.*.near), 가까운 순 · 직선 m
+  function luNear(name) { var s = luSite(), n = s !== 'etc' && C.lunchSites[s].near && C.lunchSites[s].near[name]; return n && n.length ? n.map(function (r) { return r[0] + ' ' + r[1] + 'm'; }).join(' · ') : ''; }
   function luMenuLabel(menus) { var s = luSite(); return s !== 'etc' ? esc(C.lunchSites[s].label) + ' 주변 메뉴' : (S.lunch && S.lunch.length >= 2 ? '우리 팀 메뉴' : '기본 메뉴'); }
   function luSiteHtml() {
     var s = luSite(), list = [['bangbae', '방배 사옥'], ['bundang', '분당 사옥'], ['etc', '그 외']];
@@ -3024,13 +3029,13 @@ html:has(body.tp-shake) { overflow: hidden; }
   /** 마지막 — 룰렛. wheel: [{ i, by }], seed: 당첨 · 각도 씨앗(같은 방 · 라운드 · 취향이면 같음). 하나면 바로 축하 */
   function luFinal(box, menus, wheel, seed, done) {
     var names = wheel.map(function (c) { return menus[c.i].name; });
-    if (names.length === 1) { box.innerHTML = '<div class="tp-lu-final one"><b>' + esc(names[0]) + '</b></div>'; win('오늘 점심은 ' + names[0] + '!', { pre: '하나만 남았어요', sub: '모두의 취향이 모인 메뉴' }); if (done) done(names[0]); return; }
+    if (names.length === 1) { box.innerHTML = '<div class="tp-lu-final one"><b>' + esc(names[0]) + '</b>' + (luNear(names[0]) ? '<em class="tp-lu-near">(' + esc(luNear(names[0])) + ')</em>' : '') + '</div>'; win('오늘 점심은 ' + names[0] + '!', { pre: '하나만 남았어요', sub: '모두의 취향이 모인 메뉴' + (luNear(names[0]) ? ' · ' + luNear(names[0]) : '') }); if (done) done(names[0]); return; }
     var w = Math.floor(rng(seed + '|win')() * names.length);
     // 휴대폰은 짧은 글로 한 줄 (11-24 사용자 '모바일에서 볼 때 룰 / 렛 다음 줄로 넘어가지 않도록 (내용도 한 줄에)')
     var perTxt = (function () { var c = {}; wheel.forEach(function (x) { x.by.forEach(function (n) { c[n] = (c[n] || 0) + 1; }); }); var v = Object.keys(c).map(function (k) { return c[k]; }); if (!v.length) return ''; var lo = Math.min.apply(null, v), hi = Math.max.apply(null, v); return lo === hi ? lo + '개' : lo + '~' + hi + '개'; })();
     box.innerHTML = '<div class="tp-lu-final"><div class="tp-lu-wtitle">' + ic('bowl') + '<span>룰렛 <b>' + names.length + '</b>칸</span>' +
       '<span class="long"> · 내 취향에 맞는 메뉴가 한 사람에 ' + (perTxt || '몇 개') + '씩</span>' + (perTxt ? '<span class="short"> · 한 사람에 ' + perTxt + '씩</span>' : '') + '</div>' +
-      '<div class="tp-lu-cands">' + wheel.map(function (c, k) { return '<span style="--c:' + LU_COLORS[k % LU_COLORS.length] + '">' + esc(names[k]) + (c.by.length ? '<small>' + esc(c.by.slice(0, 2).join(' · ')) + (c.by.length > 2 ? ' 외' : '') + '</small>' : '') + '</span>'; }).join('') + '</div>' +
+      '<div class="tp-lu-cands">' + wheel.map(function (c, k) { return '<span style="--c:' + LU_COLORS[k % LU_COLORS.length] + '">' + esc(names[k]) + (luNear(names[k]) ? '<em class="tp-lu-near">(' + esc(luNear(names[k])) + ')</em>' : '') + (c.by.length ? '<small>' + esc(c.by.slice(0, 2).join(' · ')) + (c.by.length > 2 ? ' 외' : '') + '</small>' : '') + '</span>'; }).join('') + '</div>' +
       '<div id="luWheelBox"></div>' +
       '<div class="tp-lu-hint">' + ic('play') + '<span class="long">원판을 손가락으로 휙 돌리거나, 원판 · 가운데를 눌러도 돌아가요</span><span class="short">원판을 휙 돌리거나 톡 눌러도 돌아가요</span></div>' +
       '<div class="tp-row center tp-lu-spinrow"><button class="tp-btn primary xl" id="luSpin">' + ic('play') + '룰렛 돌리기</button></div></div>';
@@ -3052,7 +3057,7 @@ html:has(body.tp-shake) { overflow: hidden; }
       wh.spin(function () {
         b.innerHTML = ic('check') + esc(names[w]);
         var cs = box.querySelectorAll('.tp-lu-cands span'); if (cs[w]) cs[w].classList.add('win');
-        win('오늘 점심은 ' + names[w] + '!', { pre: '두구두구…', sub: names.length + '개 후보 중에서' });
+        win('오늘 점심은 ' + names[w] + '!', { pre: '두구두구…', sub: names.length + '개 후보 중에서' + (luNear(names[w]) ? ' · ' + luNear(names[w]) : '') });
         if (done) done(names[w]);
       });
     };
@@ -3087,7 +3092,7 @@ html:has(body.tp-shake) { overflow: hidden; }
     var menus = luMenus(), votes = [], poll = 0, ran = false;
     body.innerHTML = '<div class="tp-board tp-lu-intro" id="luIntro"><span class="tp-qn">오늘 점심</span><div class="tp-q tp-lu-q1">휴대폰에서 내 취향 4가지를 골라 올려 주세요</div>' +
       luSiteHtml() +
-      '<div class="tp-lu-meta">' + luMenuLabel() + ' <b>' + menus.length + '</b>개 · 시간 → 양 → 온도 → 종류 순으로 걸러요' + (luSite() !== 'etc' ? '<span class="tp-lu-where"> · ' + esc(C.lunchSites[luSite()].where) + ' 걸어서 800m 안</span>' : '') + '</div></div>' +
+      '<div class="tp-lu-meta">' + luMenuLabel() + ' <b>' + menus.length + '</b>개 · 시간 → 양 → 온도 → 종류 순으로 걸러요' + (luSite() !== 'etc' ? '<span class="tp-lu-where"> · ' + esc(C.lunchSites[luSite()].where) + ' 걸어서 800m 안 · 룰렛 칸 ( ) 는 가까운 식당(직선 거리)</span>' : '') + '</div></div>' +
       '<div class="tp-lu-top" id="luTop">' +
         '<div class="tp-row center"><span class="tp-sb-auto-st" id="luAuto">점수 중계 확인 중…</span></div>' +
         '<div class="tp-lu-who" id="luWho"></div>' +
